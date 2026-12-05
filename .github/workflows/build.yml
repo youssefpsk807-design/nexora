@@ -17,6 +17,10 @@ jobs:
         with:
           channel: stable
       - run: flutter create --platforms=android --project-name nexora --org com.nexora .
+      - name: Allow internet and set app name
+        run: |
+          sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|&\n    <uses-permission android:name="android.permission.INTERNET"/>|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="nexora"|android:label="NEXORA"|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
